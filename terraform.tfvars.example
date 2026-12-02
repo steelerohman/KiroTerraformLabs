@@ -1,0 +1,47 @@
+################################################################################
+# terraform.tfvars.example
+#
+# Copy this file to terraform.tfvars and fill in your values.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is listed in .gitignore — never commit the real file.
+# It contains your CML password in plain text.
+################################################################################
+
+# ---------------------------------------------------------------------------
+# CML controller
+# ---------------------------------------------------------------------------
+
+# IP address or hostname of your CML server. Must use https://.
+cml_address = "https://192.168.1.100"
+
+# CML admin or user account credentials.
+cml_username = "admin"
+cml_password = "your-cml-password-here"
+
+# true  = ignore TLS errors (self-signed cert, typical for lab installs)
+# false = verify the server certificate against system trust store
+cml_skip_verify = true
+
+# ---------------------------------------------------------------------------
+# Lab
+# ---------------------------------------------------------------------------
+
+lab_title       = "Three-Router Lab"
+lab_description = "Simple three IOSv router topology managed by Terraform."
+
+# ---------------------------------------------------------------------------
+# Nodes
+# ---------------------------------------------------------------------------
+
+# Node definitions must exactly match definitions installed on your controller.
+# Common values: iosv, iosvl2, csr1000v, nxosv
+# To list available definitions, see README.md § Listing available images.
+router_definition = "iosv"
+switch_definition = "iosvl2"
+
+# RAM per device in MB.
+# IOSv runs comfortably at 512 MB; IOSvL2 benefits from a little more.
+router_ram = 512
+switch_ram = 768

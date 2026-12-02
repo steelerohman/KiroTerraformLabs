@@ -1,0 +1,20 @@
+# Terraform state — contains resource IDs and sensitive outputs
+*.tfstate
+*.tfstate.backup
+
+# Terraform variable files that may contain credentials
+terraform.tfvars
+
+# Terraform working directory
+.terraform/
+.terraform.lock.hcl
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Override files (local developer overrides, not for sharing)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
